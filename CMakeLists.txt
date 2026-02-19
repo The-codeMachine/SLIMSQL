@@ -11,11 +11,14 @@ endif()
 
 project ("SLIMSQL")
 
+
 # Add source to this project's executable.
-add_executable (SLIMSQL "src/main.cpp" "src/include/SQLObjects")
+add_executable (SLIMSQL "src/main.cpp" "src/include/SQLObjects.hpp" "src/include/Logger.hpp" "src/Logger.cpp")
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET SLIMSQL PROPERTY CXX_STANDARD 20)
 endif()
 
-# TODO: Add tests and install targets if needed.
+# Add tests and install targets if needed.
+find_package(spdlog CONFIG REQUIRED)
+target_link_libraries(SLIMSQL PRIVATE spdlog::spdlog)
