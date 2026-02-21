@@ -73,6 +73,5 @@ private:
 	std::shared_ptr<spdlog::logger> _logger;
 	std::shared_ptr<spdlog::details::thread_pool> _threadPool;
 
-
 	static spdlog::level::level_enum toSpdLevel(Level level);
 };

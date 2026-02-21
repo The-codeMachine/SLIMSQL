@@ -13,7 +13,7 @@ project ("SLIMSQL")
 
 
 # Add source to this project's executable.
-add_executable (SLIMSQL "src/main.cpp" "src/include/SQLObjects.hpp" "src/include/Logger.hpp" "src/Logger.cpp")
+add_executable (SLIMSQL "src/main.cpp" "src/include/SQLObjects.hpp" "src/include/Logger.hpp" "src/Logger.cpp" "src/MySQLParser.cpp")
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET SLIMSQL PROPERTY CXX_STANDARD 20)

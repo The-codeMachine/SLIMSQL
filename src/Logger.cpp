@@ -2,10 +2,7 @@
 
 // ==== Logger ====
 
-Logger::Logger(const std::string& name,
-    const std::string& file_path,
-    std::size_t max_file_size,
-    std::size_t max_files) {
+Logger::Logger(const std::string& name, const std::string& file_path, size_t max_file_size, size_t max_files) {
     // Queue size tuned for moderate load
     constexpr std::size_t queue_size = 8192;
     constexpr std::size_t thread_count = 1;
@@ -42,9 +39,14 @@ Logger::Logger(const std::string& name,
 Logger::~Logger() {
     if (_logger) {
         _logger->flush();
+        _logger->set_level(spdlog::level::off);
         _logger.reset();
     }
+
+    _threadPool.reset();
 }
+
+// When moving we assume there is no logging going on while it is being moved
 
 Logger::Logger(Logger&& other) noexcept {
     _logger = std::move(other._logger);
@@ -56,6 +58,7 @@ Logger& Logger::operator=(Logger&& other) noexcept {
         _logger = std::move(other._logger);
         _threadPool = std::move(other._threadPool);
     }
+
     return *this;
 }
 
